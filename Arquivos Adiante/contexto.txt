@@ -1,0 +1,33 @@
+Resumo do Contexto Atual da Empresa do Cliente
+
+A empresa Adiante Licitações Adm está em processo de avaliação e possível modernização de sua gestão de RH. Atualmente, não possui um sistema interno próprio para RH; os processos são realizados de forma manual e com apoio de terceiros. A folha de pagamento e demais rotinas de departamento pessoal são terceirizadas para uma contabilidade externa, enquanto o controle de ponto é feito por meio de sistemas contratados de terceiros. A empresa está buscando digitalizar e centralizar seus processos de RH para aumentar a eficiência, reduzir tarefas manuais e facilitar a gestão de documentos, admissões, ausências e benefícios.
+
+A equipe interna responsável por essas rotinas é enxuta, sendo que Mari Costa executa sozinha o fechamento mensal e a interface com a contabilidade. O administrador Márcio também participa das decisões e da avaliação de novas soluções. A empresa possui cerca de 110 colaboradores, com possibilidade de crescimento para até 130, distribuídos em diferentes cidades, mas todos trabalhando presencialmente em escritórios (não há home office).
+
+Principais Ferramentas Utilizadas Atualmente
+
+VR (Vale Refeição) – Sistema de Registro de Ponto
+
+Utilidade Prática: Utilizado exclusivamente para o registro de ponto dos colaboradores.
+Impacto Operacional: Permite o controle básico de frequência, mas não oferece funcionalidades adicionais como gestão de férias, atestados ou integração com folha de pagamento. O uso é restrito ao registro de entrada e saída, e os dados são extraídos manualmente para fechamento.
+Pontotel – Sistema de Ponto (em transição ou complementar)
+
+Utilidade Prática: Sistema de controle de ponto eletrônico, utilizado em paralelo ou em substituição ao VR.
+Impacto Operacional: Oferece controle de ponto, mas não está integrado com outros processos internos. A empresa possui contrato vigente com a Pontotel, o que limita a possibilidade de migração imediata para outro sistema.
+Limitação: Não resolve a principal dor do cliente, que é a automatização do fechamento da folha e a gestão de ausências/atestados.
+Contabilidade Externa
+
+Utilidade Prática: Responsável pelo processamento da folha de pagamento, cálculos de benefícios, encargos e obrigações legais.
+Impacto Operacional: A interface com a contabilidade é feita manualmente, com envio de informações extraídas de planilhas e sistemas de ponto. Isso gera retrabalho, risco de erros e lentidão no fechamento mensal.
+Planilhas Manuais (Excel ou similar)
+
+Utilidade Prática: Utilizadas para consolidar informações de ponto, benefícios, ausências e fechamento mensal.
+Impacto Operacional: Processo manual, sujeito a erros, retrabalho e consumo elevado de tempo da responsável (Mari Costa). A falta de automação dificulta a produtividade e aumenta o risco de inconsistências.
+Impacto das Ferramentas na Operação
+
+Eficiência: O uso de múltiplos sistemas não integrados e processos manuais reduz a eficiência operacional, especialmente no fechamento da folha e na gestão de documentos.
+Produtividade: A dependência de planilhas e a necessidade de conferências manuais consomem tempo da equipe, limitando a capacidade de focar em atividades estratégicas.
+Risco Operacional: A ausência de integração e automação aumenta o risco de erros, atrasos e retrabalho, além de dificultar o acompanhamento em tempo real de informações críticas.
+Escalabilidade: O modelo atual não é escalável para o crescimento da empresa, pois qualquer aumento no número de colaboradores ampliará proporcionalmente o volume de trabalho manual.
+Resumo Final:
+A Adiante Licitações Adm opera hoje com ferramentas fragmentadas e processos manuais, o que limita sua eficiência e produtividade. A empresa busca uma solução integrada de RH para centralizar informações, automatizar rotinas e facilitar a gestão de pessoas, documentos e benefícios.

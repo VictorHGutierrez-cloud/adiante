@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial | Factorial & Adiante Licitações</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js para gráficos (opcional) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #FF355E;
+            --color-secondary: #07A2AD;
+            --color-tertiary: #FFB940;
+            --color-dark: #25253D;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 45vh;
+            max-height: 450px;
+        }
+        
+        .chart-container-sm {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 350px;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 50vh;
+                max-height: 400px;
+            }
+        }
+        
+        .nav-link {
+            @apply px-3 py-2 rounded-md text-sm font-medium text-stone-600 hover:bg-stone-200 hover:text-stone-900 transition-colors;
+        }
+        
+        .nav-link.active {
+            @apply text-white hover:text-white;
+            background-color: var(--color-primary);
+        }
+        
+        .nav-link.active:hover {
+            background-color: #e02e52;
+        }
+        
+        .tab-link {
+            @apply px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200;
+        }
+        
+        .tab-link.active {
+            @apply border-b-4 text-white;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        
+        .tab-link:not(.active) {
+            @apply text-stone-500 hover:text-stone-800;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- HERO SECTION / CTA INICIAL -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #FF355E 0%, #07A2AD 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Adiante Licitações: centralize, automatize e confie.
+                </h1>
+                <p class="text-xl sm:text-2xl md:text-3xl text-white/90 font-medium mb-8">
+                    Gestão eficiente de RH começa aqui.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#resumo" class="group relative px-8 py-4 bg-white text-stone-900 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300" style="color: var(--color-primary);">
+                    <span class="relative z-10">Ver Proposta Completa</span>
+                    <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-20 transition-opacity" style="background: linear-gradient(135deg, #FF355E 0%, #07A2AD 100%);"></div>
+                </a>
+                
+                <a href="#dores-solucoes" class="px-8 py-4 border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-stone-900 transition-all duration-300">
+                    Conhecer Soluções
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="mt-16 animate-bounce">
+                <a href="#resumo" class="flex flex-col items-center text-white/80 hover:text-white transition-colors">
+                    <span class="text-sm mb-2">Role para ver mais</span>
+                    <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header class="bg-white backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-xl font-bold" style="color: var(--color-primary);">
+                        Factorial <span class="text-stone-600">& Adiante Licitações</span>
+                    </h1>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-4 sm:items-center">
+                    <a href="#resumo" class="nav-link active" data-nav-link>Resumo</a>
+                    <a href="#dores-solucoes" class="nav-link" data-nav-link>Dores & Soluções</a>
+                    <a href="#custos" class="nav-link" data-nav-link>Custos</a>
+                    <a href="#escopo" class="nav-link" data-nav-link>Escopo & Cronograma</a>
+                    <a href="#proximos-passos" class="nav-link" data-nav-link>Próximos Passos</a>
+                </div>
+                
+                <!-- Menu Mobile -->
+                <div class="sm:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-500">
+                        <span class="sr-only">Abrir menu principal</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Menu Mobile Expandido -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#resumo" class="block nav-link active" data-nav-link>Resumo</a>
+                <a href="#dores-solucoes" class="block nav-link" data-nav-link>Dores & Soluções</a>
+                <a href="#custos" class="block nav-link" data-nav-link>Custos</a>
+                <a href="#escopo" class="block nav-link" data-nav-link>Escopo & Cronograma</a>
+                <a href="#proximos-passos" class="block nav-link" data-nav-link>Próximos Passos</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- SEÇÃO 1: RESUMO EXECUTIVO -->
+        <section id="resumo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Resumo Executivo e Impacto Financeiro</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta proposta apresenta a solução Factorial para transformar a gestão de RH da Adiante Licitações Adm, 
+                eliminando processos manuais e automatizando rotinas de departamento pessoal, controle de ponto, gestão de ausências 
+                e documentos para seus <strong>110 a 130 colaboradores</strong>.
+            </p>
+            
+            <!-- Cards de Destaque -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Investimento Mensal -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Investimento Mensal (com desconto)</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-primary);">R$ 1.441</p>
+                    <p class="text-sm text-stone-600 mt-2">110 colaboradores</p>
+                </div>
+                
+                <!-- Card 2: Custo por Colaborador -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Custo por Colaborador</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-secondary);">R$ 13,10</p>
+                    <p class="text-sm text-stone-600 mt-2">/ mês (Black Friday)</p>
+                </div>
+                
+                <!-- Card 3: Benefícios -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Economia Black Friday</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-tertiary);">25%</p>
+                    <p class="text-sm text-stone-600 mt-2">+ Factorial ONE grátis</p>
+                </div>
+            </div>
+            
+            <!-- Vídeo Demonstrativo -->
+            <div class="mt-8 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: var(--color-primary);">Factorial ONE: Seu agente pessoal de gestão</h3>
+                <div class="aspect-video max-w-4xl mx-auto">
+                    <iframe 
+                        class="w-full h-full rounded-lg" 
+                        src="https://www.youtube.com/embed/6sUn2w1hRv0" 
+                        title="Factorial - Demonstração" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: DORES E SOLUÇÕES -->
+        <section id="dores-solucoes" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Dores da Adiante Licitações e Como Resolvemos</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Identificamos as principais dores da Adiante Licitações e como a Factorial resolve cada uma delas de forma prática e eficiente.
+            </p>
+
+            <div class="space-y-6">
+                <!-- DOR 1: Processos Manuais e Fragmentados -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">1</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Processos Manuais e Fragmentados</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        A empresa não possui sistema interno próprio para RH. Os processos são realizados de forma manual 
+                                        com apoio de terceiros. A folha de pagamento é terceirizada para contabilidade externa, enquanto o 
+                                        controle de ponto é feito por sistemas contratados de terceiros (VR e Pontotel).
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Processo manual, sujeito a erros, retrabalho e consumo elevado de tempo da 
+                                        responsável (Mari Costa), que executa sozinha o fechamento mensal e a interface com a contabilidade.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Sistema integrado único para todas as rotinas de RH</li>
+                                        <li>• Controle de ponto integrado com gestão de ausências e folha</li>
+                                        <li>• Exportação automática de dados para contabilidade</li>
+                                        <li>• Eliminação de planilhas manuais e processos fragmentados</li>
+                                        <li>• Centralização de todas as informações em um único lugar</li>
+                                        <li>• Automação completa do fechamento mensal</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 2: Fechamento Manual da Folha -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">2</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Fechamento Manual da Folha e Retrabalho</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Mari Costa executa sozinha o fechamento mensal e a interface com a contabilidade. Os dados são extraídos 
+                                        manualmente de planilhas e sistemas de ponto, gerando retrabalho, risco de erros e lentidão no fechamento mensal.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Dependência de planilhas e necessidade de conferências manuais consomem tempo da equipe, 
+                                        limitando a capacidade de focar em atividades estratégicas. Qualquer aumento no número de colaboradores ampliará 
+                                        proporcionalmente o volume de trabalho manual.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Exportação automática de dados para contabilidade</li>
+                                        <li>• Fechamento de folha automatizado com benefícios e ausências</li>
+                                        <li>• Planilhas prontas para envio à contabilidade</li>
+                                        <li>• Redução drástica do tempo de fechamento mensal</li>
+                                        <li>• Eliminação de erros manuais e retrabalho</li>
+                                        <li>• Processo escalável para crescimento da empresa</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 3: Falta de Gestão de Ausências e Documentos -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">3</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Falta de Gestão de Ausências e Documentos</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        O sistema VR utilizado apenas para registro de ponto não oferece funcionalidades adicionais como gestão de férias, 
+                                        atestados ou integração com folha de pagamento. A gestão de documentos é feita de forma manual e descentralizada.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Dificuldade em acompanhar ausências, férias e atestados. Gestão de documentos trabalhosa 
+                                        e sujeita a perdas. Falta de rastreabilidade e controle adequado.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Gestão completa de ausências (atestados, férias, compensações, banco de horas)</li>
+                                        <li>• Gestão de documentos com assinatura digital</li>
+                                        <li>• Distribuição automatizada de documentos (holerites, contratos, EPIs)</li>
+                                        <li>• Controle de férias programadas e vencidas</li>
+                                        <li>• Banco de horas programado e automatizado</li>
+                                        <li>• Integração completa entre ausências e folha de pagamento</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 4: Falta de Admissão Digital e Onboarding -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">4</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Falta de Admissão Digital e Onboarding Estruturado</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Processo de admissão feito manualmente, sem estruturação. Coleta de documentos e informações de novos colaboradores 
+                                        é trabalhosa e sujeita a erros. Não há processo de onboarding estruturado.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Processo de admissão lento e trabalhoso. Risco de perda de documentos e informações. 
+                                        Falta de padronização e controle do processo de integração de novos colaboradores.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Admissão digital completa com onboarding automatizado</li>
+                                        <li>• Coleta de documentos digitalizada</li>
+                                        <li>• Tarefas digitais para novos colaboradores</li>
+                                        <li>• Assinatura digital de contratos</li>
+                                        <li>• Processo padronizado e rastreável</li>
+                                        <li>• Redução do tempo de admissão em até 80%</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 5: Falta de Comunicação Interna -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">5</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Falta de Comunicação Interna Estruturada</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Não há sistema estruturado para comunicação interna, comunicados, aniversariantes e calendário. 
+                                        A comunicação é feita de forma informal e descentralizada.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Dificuldade em manter todos os colaboradores informados. Falta de visibilidade 
+                                        sobre eventos e datas importantes. Ausência de engajamento e integração da equipe.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Canal de comunicados centralizado</li>
+                                        <li>• Calendário de eventos e datas importantes</li>
+                                        <li>• Aniversariantes do mês automatizado</li>
+                                        <li>• Notificações e lembretes automáticos</li>
+                                        <li>• Engajamento e integração da equipe</li>
+                                        <li>• Comunicação eficiente e organizada</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: CUSTOS -->
+        <section id="custos" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Estrutura de Custos da Factorial</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Nossa precificação é transparente e escalável. Você paga apenas pelo que precisa, com a flexibilidade de ajustar conforme o crescimento da empresa.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Gráfico de Custos (Opcional) -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <h3 class="text-2xl font-bold text-center mb-6">Composição do Custo Mensal</h3>
+                    <div class="chart-container-sm">
+                        <canvas id="priceBreakdownChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Cards de Informação -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Custo Total Mensal (com desconto)</h3>
+                        <p class="text-3xl font-bold text-stone-800">R$ 1.441</p>
+                        <p class="text-sm text-stone-600">110 colaboradores</p>
+                    </div>
+                    
+                    <div class="text-white p-6 rounded-2xl shadow-lg" style="background-color: var(--color-primary);">
+                        <h3 class="text-lg font-medium mb-2" style="color: #f0f9ff;">Black Friday</h3>
+                        <p class="text-4xl font-bold">25% OFF</p>
+                        <p class="text-lg font-medium" style="color: #f0f9ff;">+ Factorial ONE grátis</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Modelo Escalável</h3>
+                        <p class="text-xl font-bold text-stone-800">Por Colaborador</p>
+                        <p class="text-sm text-stone-600">Ajuste conforme crescimento</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalhamento de Custos -->
+            <div class="mt-8 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: var(--color-primary);">Detalhamento de Custos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <!-- Item de Custo 1 -->
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Todos os Módulos Incluídos</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">R$ 1.441</span>
+                        </div>
+                        
+                        <!-- Detalhamento -->
+                        <div class="p-3 bg-stone-50 rounded-lg">
+                            <p class="text-xs text-stone-600 mb-1">Inclui: Controle de Ponto, Gestão de Ausências, Gestão de Documentos, Admissão Digital, Comunicação Interna, Exportação para Contabilidade, Suporte Especializado, Factorial ONE (IA)</p>
+                            <p class="text-sm font-medium text-stone-700">R$ 13,10 × 110 colaboradores</p>
+                        </div>
+                        
+                        <!-- Total sem desconto -->
+                        <div class="flex justify-between items-center p-3 bg-stone-100 rounded-lg border-2" style="border-color: var(--color-primary);">
+                            <span class="font-bold text-stone-800">Total sem desconto:</span>
+                            <span class="font-bold text-xl" style="color: var(--color-primary);">R$ 1.920</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- Box de Promoção -->
+                        <div class="p-4 rounded-lg" style="background-color: #f0f9ff; border: 2px solid var(--color-primary);">
+                            <p class="text-sm font-semibold text-stone-800 mb-2">Black Friday - Condições Especiais:</p>
+                            <ul class="text-sm text-stone-600 space-y-1">
+                                <li>• 25% de desconto em 12 meses</li>
+                                <li>• Factorial ONE (IA) inclusa sem custo adicional</li>
+                                <li>• Condições especiais para crescimento de equipe durante o contrato</li>
+                                <li>• Possibilidade de ajuste de licenças sem perda do desconto</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Box de Economia -->
+                        <div class="p-4 rounded-lg bg-green-50 border-l-4" style="border-color: var(--color-secondary);">
+                            <p class="font-semibold text-stone-800 mb-1">Economia com Black Friday:</p>
+                            <p class="text-2xl font-bold" style="color: var(--color-secondary);">R$ 479/mês</p>
+                            <p class="text-sm text-stone-600">+ Factorial ONE grátis</p>
+                        </div>
+                        
+                        <!-- Box de Total Final -->
+                        <div class="p-4 rounded-lg bg-blue-50 border-l-4" style="border-color: var(--color-tertiary);">
+                            <p class="font-semibold text-stone-800 mb-1">Total com desconto:</p>
+                            <p class="text-3xl font-bold" style="color: var(--color-tertiary);">R$ 1.441</p>
+                            <p class="text-sm text-stone-600">Válido para os primeiros 12 meses</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Observações Importantes -->
+                <div class="mt-6 p-4 bg-yellow-50 border-l-4 rounded-lg" style="border-color: var(--color-tertiary);">
+                    <p class="text-sm font-semibold text-stone-800 mb-2">Observações Importantes:</p>
+                    <ul class="text-sm text-stone-600 space-y-1">
+                        <li>• O valor não inclui processamento da folha de pagamento (a Factorial prepara os dados para envio à contabilidade, mas não processa a folha diretamente)</li>
+                                <li>• Caso o número de colaboradores aumente durante o contrato, o valor adicional por colaborador será o mesmo (R$ 13,10), mantendo o desconto</li>
+                        <li>• Possibilidade de proposta sem o módulo de ponto, mantendo o desconto de 25% para os demais módulos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: ESCOPO E CRONOGRAMA -->
+        <section id="escopo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Escopo & Cronograma de Implementação</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta proposta inclui um conjunto completo de módulos para transformar a gestão de RH da Adiante Licitações.
+            </p>
+            
+            <!-- Tabs de Navegação -->
+            <div class="border-b border-stone-300 mb-6">
+                <nav class="-mb-px flex space-x-4" aria-label="Tabs">
+                    <button class="tab-link active" data-tab-target="#tab-modulos">Módulos Incluídos</button>
+                    <button class="tab-link" data-tab-target="#tab-detalhado">Descritivo Detalhado</button>
+                    <button class="tab-link" data-tab-target="#tab-cronograma">Cronograma Executivo</button>
+                </nav>
+            </div>
+
+            <!-- Tab 1: Módulos Incluídos -->
+            <div id="tab-modulos" class="tab-panel">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Módulo: Controle de Ponto -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Controle de Ponto</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Registro via web e aplicativo</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Grupos diferenciados</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Integração com folha</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Relatórios automáticos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Banco de horas</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Gestão de Ausências -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Gestão de Ausências</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Atestados digitais</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Férias programadas</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Compensações</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Banco de horas programado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Integração com folha</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Gestão de Documentos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Gestão de Documentos</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Assinatura digital</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Distribuição automatizada</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Holerites digitais</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Contratos e EPIs</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Armazenamento seguro</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Admissão Digital -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Admissão Digital</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Onboarding automatizado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Coleta de documentos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Tarefas digitais</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Assinatura digital</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Processo padronizado</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Comunicação Interna -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Comunicação Interna</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Comunicados centralizados</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Aniversariantes</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Calendário de eventos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Notificações automáticas</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Engajamento da equipe</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Exportação para Contabilidade -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Exportação para Contabilidade</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Fechamento de folha automatizado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Planilhas prontas para envio</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Benefícios e ausências</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Redução de retrabalho</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Interface simplificada</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Suporte e Onboarding -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Suporte Especializado</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Especialista dedicado na implementação</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Gerente de contas sênior</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Onboarding personalizado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Acompanhamento contínuo</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Suporte responsivo</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Factorial ONE (IA) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Factorial ONE (IA)</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Automação de ausências</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Consultas rápidas</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>IA própria da Factorial</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Inclusa na Black Friday</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Sem custo adicional</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Descritivo Detalhado -->
+            <div id="tab-detalhado" class="tab-panel hidden">
+                <div class="space-y-8">
+                    <!-- Controle de Ponto Detalhado -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Controle de Ponto</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Sistema completo de controle de ponto integrado:</strong>
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Registro via Web e Aplicativo</h4>
+                                        <p class="text-stone-600 text-sm">Colaboradores podem registrar ponto tanto pelo navegador quanto pelo aplicativo móvel, oferecendo flexibilidade e praticidade.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Grupos Diferenciados</h4>
+                                        <p class="text-stone-600 text-sm">Possibilidade de criar grupos com regras de ponto diferentes, adequando-se às necessidades específicas de cada equipe ou departamento.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Integração com Folha</h4>
+                                        <p class="text-stone-600 text-sm">Dados de ponto são automaticamente integrados com o fechamento de folha, eliminando trabalho manual e reduzindo erros.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Relatórios Automáticos</h4>
+                                        <p class="text-stone-600 text-sm">Geração automática de relatórios de ponto, horas trabalhadas, horas extras e banco de horas, facilitando a análise e o controle.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Banco de Horas</h4>
+                                        <p class="text-stone-600 text-sm">Controle automático de banco de horas com programação e compensação, integrado com a gestão de ausências e folha.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Substituição do VR/Pontotel</h4>
+                                        <p class="text-stone-600 text-sm">Solução completa que substitui os sistemas atuais (VR e Pontotel), oferecendo funcionalidades adicionais e integração completa.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gestão de Ausências Detalhada -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Gestão de Ausências</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Sistema completo para gestão de todas as ausências:</strong>
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Atestados Digitais</h4>
+                                        <p class="text-stone-600 text-sm">Colaboradores podem anexar atestados diretamente no sistema, com validação automática e integração com folha de pagamento.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Férias Programadas</h4>
+                                        <p class="text-stone-600 text-sm">Controle completo de férias vencidas e a vencer, com programação automática e alertas para gestores e colaboradores.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Compensações</h4>
+                                        <p class="text-stone-600 text-sm">Gestão de compensações de horas trabalhadas, com controle automático e integração com banco de horas.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Banco de Horas Programado</h4>
+                                        <p class="text-stone-600 text-sm">Sistema automatizado de banco de horas com programação de compensações e controle de saldo positivo e negativo.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Integração com Folha</h4>
+                                        <p class="text-stone-600 text-sm">Todas as ausências são automaticamente integradas com o fechamento de folha, eliminando trabalho manual e erros.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Aprovações Automáticas</h4>
+                                        <p class="text-stone-600 text-sm">Fluxo de aprovação configurável, com notificações automáticas para gestores e colaboradores.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exportação para Contabilidade Detalhada -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Exportação para Contabilidade</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Solução completa para fechamento e envio à contabilidade:</strong>
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Fechamento Automatizado</h4>
+                                        <p class="text-stone-600 text-sm">Sistema prepara automaticamente todos os dados necessários para o fechamento mensal, incluindo horas trabalhadas, ausências e benefícios.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Planilhas Prontas</h4>
+                                        <p class="text-stone-600 text-sm">Geração automática de planilhas no formato necessário para envio à contabilidade, eliminando trabalho manual de consolidação.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Redução de Retrabalho</h4>
+                                        <p class="text-stone-600 text-sm">Eliminação completa do processo manual de extração de dados de planilhas e sistemas de ponto, reduzindo tempo e erros.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Interface Simplificada</h4>
+                                        <p class="text-stone-600 text-sm">Processo de fechamento simplificado, permitindo que Mari Costa execute o fechamento mensal de forma muito mais rápida e eficiente.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Cronograma Executivo -->
+            <div id="tab-cronograma" class="tab-panel hidden">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                    <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Cronograma de Implementação</h3>
+                    <ol class="relative border-l border-stone-300">
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">1</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Envio da Proposta</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Imediato</time>
+                            <p class="text-base font-normal text-stone-600">Envio da proposta detalhada com valores e condições especiais da Black Friday por e-mail.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">2</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Análise e Aprovação</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Até final de novembro (Black Friday)</time>
+                            <p class="text-base font-normal text-stone-600">Período para análise da proposta e aproveitamento das condições especiais da Black Friday.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">3</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Fechamento do Contrato</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Após aprovação</time>
+                            <p class="text-base font-normal text-stone-600">Assinatura do contrato e início da trilha de implementação com especialista dedicado.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">4</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Trilha de Implementação</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Conforme cronograma acordado</time>
+                            <p class="text-base font-normal text-stone-600">Implementação completa com especialista dedicado, incluindo: migração de dados, configuração de grupos de ponto, treinamentos e go-live.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">5</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Go-Live e Acompanhamento</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Pós-implementação</time>
+                            <p class="text-base font-normal text-stone-600">Acompanhamento contínuo com gerente de contas sênior dedicado para garantir sucesso da implementação e suporte contínuo.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: PRÓXIMOS PASSOS -->
+        <section id="proximos-passos" class="scroll-mt-20">
+            <div class="p-8 rounded-2xl shadow-2xl text-center" style="background-color: var(--color-primary);">
+                <h2 class="text-3xl font-bold text-white mb-4">Próximos Passos</h2>
+                <p class="text-lg mb-6 max-w-3xl mx-auto" style="color: #f0f9ff;">
+                    Para aproveitar as condições especiais da Black Friday e garantir condições diferenciadas, 
+                    a proposta deve ser analisada até final de novembro.
+                </p>
+                
+                <!-- Card de Investimento -->
+                <div class="bg-white p-6 rounded-xl max-w-xl mx-auto">
+                    <h3 class="text-base font-medium text-stone-500 mb-1">Investimento Mensal (com desconto)</h3>
+                    <p class="text-3xl font-bold" style="color: var(--color-primary);">R$ 1.441</p>
+                    <p class="text-lg text-stone-700 mt-2">Todos os módulos incluídos (110 colaboradores)</p>
+                    <p class="text-sm text-stone-600 mt-2">25% OFF em 12 meses + Factorial ONE grátis</p>
+                </div>
+                
+                <!-- Pessoas Envolvidas -->
+                <div class="mt-6 text-white">
+                    <p class="text-sm mb-2">Pessoas envolvidas no processo:</p>
+                    <p class="text-sm">Mari Costa (Responsável RH) • Márcio (Administrador) • Victor Gutierrez (Factorial - Gerente de Expansão)</p>
+                </div>
+                
+                <!-- Informações Adicionais -->
+                <div class="mt-6 text-white text-sm">
+                    <p class="mb-2">📅 Condições especiais válidas até final de novembro (Black Friday)</p>
+                    <p>💡 Possibilidade de ajuste de licenças durante o contrato sem perda do desconto</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-8 mt-12 border-t border-stone-200">
+        <p class="text-sm text-stone-500">Proposta Confidencial | Factorial & Adiante Licitações Adm</p>
+    </footer>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // GRÁFICO DE CUSTOS
+            const currencyFormat = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            const breakdownCtx = document.getElementById('priceBreakdownChart');
+            if (breakdownCtx) {
+                new Chart(breakdownCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Todos os Módulos (110 colaboradores)', 'Economia Black Friday'],
+                        datasets: [{
+                            label: 'Custo Mensal',
+                            data: [1441, 479],
+                            backgroundColor: ['#FF355E', '#07A2AD'],
+                            borderColor: ['#FF355E', '#07A2AD'],
+                            borderWidth: 2,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.label}: ${currencyFormat(context.parsed)}`
+                                }
+                            },
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 15,
+                                    font: {
+                                        size: 12
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // TABS
+            const tabLinks = document.querySelectorAll('[data-tab-target]');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            
+            tabLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const target = document.querySelector(link.dataset.tabTarget);
+                    
+                    tabPanels.forEach(panel => panel.classList.add('hidden'));
+                    
+                    if (target) {
+                        target.classList.remove('hidden');
+                    }
+                    
+                    tabLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // NAVEGAÇÃO E MENU MOBILE
+            const navLinks = document.querySelectorAll('[data-nav-link]');
+            const sections = document.querySelectorAll('section');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        if (mobileMenuButton) {
+                            mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+                        }
+                    }
+                });
+            });
+
+            // Smooth scroll para links do hero
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#' && href !== '') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const headerOffset = 80;
+                            const elementPosition = target.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // SCROLL SPY
+            const observerOptions = { 
+                root: null, 
+                rootMargin: '0px', 
+                threshold: 0.4 
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            const href = link.getAttribute('href');
+                            link.classList.toggle('active', href === `#${id}`);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
+

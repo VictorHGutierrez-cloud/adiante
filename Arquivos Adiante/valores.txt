@@ -1,0 +1,41 @@
+Módulos Incluídos na Proposta
+A proposta apresentada pelo vendedor inclui os seguintes módulos e funcionalidades:
+
+Controle de Ponto (registro via web e aplicativo, com possibilidade de grupos diferenciados)
+Gestão de Ausências (atestados, férias, compensações, banco de horas programado)
+Gestão de Documentos (assinatura digital, distribuição de documentos como olerites, contratos, EPIs)
+Admissão Digital (onboarding, coleta de documentos, tarefas digitais para novos colaboradores)
+Comunicação Interna (comunicados, aniversariantes, calendário)
+Exportação de Dados para Contabilidade (fechamento de folha, benefícios, planilhas para envio)
+Suporte e Onboarding Personalizado (especialista dedicado durante a implementação e gerente de contas sênior para pós-venda)
+Funcionalidade de IA (Factorial One) para automação de ausências e consultas rápidas (em destaque na Black Friday)
+Número de Licenças
+Quantidade considerada na proposta:
+O cliente informou que o número de colaboradores pode variar, mas a cotação foi feita para 110 a 130 colaboradores.
+O vendedor sugeriu fechar o contrato com o número atual (ex: 110), com possibilidade de ajuste para mais, sem perda do desconto durante os 12 meses de contrato.
+Valores Apresentados
+Valor por colaborador/mês (com desconto Black Friday):
+R$ 12,70 por colaborador/mês
+
+Este valor inclui todos os módulos citados acima, inclusive o controle de ponto.
+Condições do desconto:
+
+Desconto de 25% sobre a tabela vigente, válido para contratos fechados durante a Black Friday.
+O desconto é aplicado durante os 12 meses de contrato.
+Possibilidade de proposta sem o módulo de ponto:
+
+O vendedor informou que pode formalizar uma proposta sem o módulo de ponto, mantendo o desconto de 25% para os demais módulos (ausências, documentos, etc.), caso o cliente prefira.
+Ajuste de licenças:
+
+Caso o número de colaboradores aumente durante o contrato, o valor adicional por colaborador será o mesmo (R$ 12,70), mantendo o desconto.
+Observações Importantes
+O valor não inclui processamento da folha de pagamento (a Factorial prepara os dados para envio à contabilidade, mas não processa a folha diretamente).
+Módulos adicionais de RH (como pesquisa de clima, avaliação de desempenho, etc.) existem, mas não foram detalhados na proposta principal.
+Onboarding e suporte são realizados por especialistas sênior, devido ao porte da empresa (>100 colaboradores).
+A Factorial One (IA) está inclusa na oferta Black Friday, sem custo adicional durante a promoção.
+Resumo da Proposta Comercial:
+
+Módulos: Controle de ponto, ausências, documentos digitais, admissão digital, comunicação interna, exportação para contabilidade, suporte especializado, IA (Factorial One)
+Número de licenças: 110 a 130 colaboradores (com flexibilidade para ajuste)
+Valor: R$ 12,70 por colaborador/mês (com 25% de desconto Black Friday, válido por 12 meses)
+Black Friday: Desconto de 25% sobre a tabela, IA inclusa, condições especiais para crescimento de equipe durante o contrato
