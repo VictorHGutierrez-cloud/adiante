@@ -135,6 +135,7 @@
                 <!-- Menu Desktop -->
                 <div class="hidden sm:ml-6 sm:flex sm:space-x-4 sm:items-center">
                     <a href="#resumo" class="nav-link active" data-nav-link>Resumo</a>
+                    <a href="#comparativo" class="nav-link" data-nav-link>Comparativo</a>
                     <a href="#dores-solucoes" class="nav-link" data-nav-link>Dores & Soluções</a>
                     <a href="#custos" class="nav-link" data-nav-link>Custos</a>
                     <a href="#escopo" class="nav-link" data-nav-link>Escopo & Cronograma</a>
@@ -160,6 +161,7 @@
         <div class="sm:hidden hidden" id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1">
                 <a href="#resumo" class="block nav-link active" data-nav-link>Resumo</a>
+                <a href="#comparativo" class="block nav-link" data-nav-link>Comparativo</a>
                 <a href="#dores-solucoes" class="block nav-link" data-nav-link>Dores & Soluções</a>
                 <a href="#custos" class="block nav-link" data-nav-link>Custos</a>
                 <a href="#escopo" class="block nav-link" data-nav-link>Escopo & Cronograma</a>
@@ -220,7 +222,98 @@
             </div>
         </section>
 
-        <!-- SEÇÃO 2: DORES E SOLUÇÕES -->
+        <!-- SEÇÃO 2: COMPARATIVO TOTVS vs FACTORIAL -->
+        <section id="comparativo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Análise Comparativa: Factorial vs TOTVS</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                A diferença de investimento é clara. A Factorial oferece uma solução completa e moderna, enquanto a TOTVS exige investimento inicial alto, mensalidades elevadas e a contratação de um analista dedicado.
+            </p>
+
+            <!-- Cards de Economia -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Economia Total em 24 Meses</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-primary);">R$ 361.016</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Redução de Custo Total</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-secondary);">91,3%</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Sem Investimento Inicial</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-tertiary);">R$ 0</p>
+                    <p class="text-sm text-stone-600 mt-2">vs R$ 50.000 TOTVS</p>
+                </div>
+            </div>
+
+            <!-- Gráfico de Custo Total -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 mb-12">
+                <h3 class="text-2xl font-bold text-center mb-6">Custo Total Projetado (24 Meses)</h3>
+                <div class="chart-container" style="max-height: 350px;">
+                    <canvas id="totalCostChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico de Economia Acumulada -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                <h3 class="text-2xl font-bold text-center mb-2">Economia Acumulada</h3>
+                <p class="text-center text-stone-600 mb-4">Arraste o controle deslizante para ver a economia crescer mês a mês.</p>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-6">
+                    <input id="monthSlider" type="range" min="1" max="24" value="24" class="w-full max-w-lg cursor-pointer">
+                    <div class="flex-shrink-0 rounded-lg p-4 text-center" style="background-color: #f0f9ff; border: 1px solid var(--color-secondary);">
+                        <span class="text-lg font-medium" style="color: var(--color-secondary);">Economia no <strong id="monthLabel">Mês 24</strong></span>
+                        <p class="text-3xl font-bold" style="color: var(--color-primary);" id="savingsLabel">R$ 361.016</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="cumulativeCostChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Comparativo Detalhado -->
+            <div class="mt-8 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: var(--color-primary);">Comparativo Detalhado de Custos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-lg" style="background-color: #fee2e2; border-left: 4px solid var(--color-primary);">
+                            <h4 class="font-bold text-stone-800 mb-2">TOTVS + Analista CLT</h4>
+                            <ul class="text-stone-700 text-sm space-y-2">
+                                <li>• <strong>Implementação:</strong> R$ 50.000 (único)</li>
+                                <li>• <strong>Sistema:</strong> R$ 4.400/mês (110 vidas × R$ 40)</li>
+                                <li>• <strong>Analista CLT:</strong> R$ 10.000/mês (salário + encargos)</li>
+                                <li>• <strong>Total mensal:</strong> R$ 14.400</li>
+                                <li>• <strong>Total 24 meses:</strong> R$ 395.600</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-lg" style="background-color: #dcfce7; border-left: 4px solid var(--color-secondary);">
+                            <h4 class="font-bold text-stone-800 mb-2">Factorial</h4>
+                            <ul class="text-stone-700 text-sm space-y-2">
+                                <li>• <strong>Implementação:</strong> R$ 0 (inclusa)</li>
+                                <li>• <strong>Sistema completo:</strong> R$ 1.441/mês (110 vidas × R$ 13,10)</li>
+                                <li>• <strong>Suporte especializado:</strong> Incluso</li>
+                                <li>• <strong>Total mensal:</strong> R$ 1.441</li>
+                                <li>• <strong>Total 24 meses:</strong> R$ 34.584</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 rounded-lg bg-yellow-50 border-l-4" style="border-color: var(--color-tertiary);">
+                    <p class="text-sm font-semibold text-stone-800 mb-2">⚠️ Custo Oculto da TOTVS:</p>
+                    <p class="text-stone-700 text-sm">
+                        Além do investimento inicial de R$ 50.000 e mensalidade de R$ 4.400, a TOTVS exige a contratação de um analista CLT dedicado 
+                        (estimativa conservadora de R$ 10.000/mês com encargos), totalizando R$ 14.400/mês. A Factorial não exige contratação adicional, 
+                        pois oferece suporte especializado incluso e sistema intuitivo que não demanda analista dedicado.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: DORES E SOLUÇÕES -->
         <section id="dores-solucoes" class="scroll-mt-20 mb-16">
             <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Dores da Adiante Licitações e Como Resolvemos</h2>
             <p class="text-lg text-stone-600 mb-8">
@@ -824,11 +917,19 @@
                 </p>
                 
                 <!-- Card de Investimento -->
-                <div class="bg-white p-6 rounded-xl max-w-xl mx-auto">
+                <div class="bg-white p-6 rounded-xl max-w-xl mx-auto mb-6">
                     <h3 class="text-base font-medium text-stone-500 mb-1">Investimento Mensal (com desconto)</h3>
                     <p class="text-3xl font-bold" style="color: var(--color-primary);">R$ 1.441</p>
                     <p class="text-lg text-stone-700 mt-2">Todos os módulos incluídos (110 colaboradores)</p>
                     <p class="text-sm text-stone-600 mt-2">25% OFF em 12 meses + Factorial ONE grátis</p>
+                </div>
+
+                <!-- Card de Economia -->
+                <div class="bg-white p-6 rounded-xl max-w-xl mx-auto">
+                    <h3 class="text-base font-medium text-stone-500 mb-1">Economia em 24 Meses vs TOTVS</h3>
+                    <p class="text-3xl font-bold" style="color: var(--color-secondary);">R$ 361.016</p>
+                    <p class="text-lg text-stone-700 mt-2">Sem investimento inicial + sem necessidade de analista dedicado</p>
+                    <p class="text-sm text-stone-600 mt-2">Redução de 91,3% no custo total</p>
                 </div>
                 
                 <!-- Pessoas Envolvidas -->
@@ -859,6 +960,144 @@
             // GRÁFICO DE CUSTOS
             const currencyFormat = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
+            // Dados para comparação TOTVS vs Factorial
+            const data = {
+                totvs: { 
+                    impl: 50000,  // Implementação R$ 50.000
+                    mensal: 14400  // R$ 4.400 (sistema) + R$ 10.000 (analista CLT)
+                },
+                factorial: { 
+                    impl: 0,       // Sem implementação
+                    mensal: 1441   // R$ 1.441/mês (110 vidas × R$ 13,10)
+                },
+                vidas: 110
+            };
+
+            // Cálculo de custos acumulados
+            const cumulativeLabels = ['Mês 0'];
+            const cumulativeTotvs = [data.totvs.impl];
+            const cumulativeFactorial = [data.factorial.impl];
+            const cumulativeSavings = [data.totvs.impl - data.factorial.impl];
+
+            for (let i = 1; i <= 24; i++) {
+                cumulativeLabels.push(`Mês ${i}`);
+                
+                // TOTVS: implementação + mensalidades
+                cumulativeTotvs.push(cumulativeTotvs[i-1] + data.totvs.mensal);
+                
+                // Factorial: apenas mensalidades (sem implementação)
+                cumulativeFactorial.push(cumulativeFactorial[i-1] + data.factorial.mensal);
+                
+                cumulativeSavings.push(cumulativeTotvs[i] - cumulativeFactorial[i]);
+            }
+
+            // Gráfico de Custo Total (24 meses)
+            const totalCostCtx = document.getElementById('totalCostChart');
+            if (totalCostCtx) {
+                new Chart(totalCostCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['TOTVS + Analista CLT', 'Factorial'],
+                        datasets: [{
+                            label: 'Custo Total em 24 Meses',
+                            data: [cumulativeTotvs[24], cumulativeFactorial[24]],
+                            backgroundColor: ['#25253D', '#FF355E'],
+                            borderColor: ['#25253D', '#FF355E'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => currencyFormat(context.parsed.x)
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                ticks: {
+                                    callback: (value) => currencyFormat(value)
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico de Economia Acumulada
+            const cumulativeCtx = document.getElementById('cumulativeCostChart');
+            if (cumulativeCtx) {
+                const cumulativeChart = new Chart(cumulativeCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: cumulativeLabels,
+                        datasets: [
+                            {
+                                label: 'Custo Acumulado TOTVS + Analista',
+                                data: cumulativeTotvs,
+                                borderColor: '#25253D',
+                                backgroundColor: '#25253D33',
+                                fill: true,
+                                tension: 0.1
+                            },
+                            {
+                                label: 'Custo Acumulado Factorial',
+                                data: cumulativeFactorial,
+                                borderColor: '#FF355E',
+                                backgroundColor: '#FF355E33',
+                                fill: true,
+                                tension: 0.1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.dataset.label}: ${currencyFormat(context.parsed.y)}`
+                                }
+                            },
+                            legend: {
+                                position: 'bottom'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                ticks: {
+                                    callback: (value) => currencyFormat(value)
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Slider de meses
+                const slider = document.getElementById('monthSlider');
+                const monthLabel = document.getElementById('monthLabel');
+                const savingsLabel = document.getElementById('savingsLabel');
+                
+                if (slider && monthLabel && savingsLabel) {
+                    slider.addEventListener('input', (e) => {
+                        const month = parseInt(e.target.value);
+                        monthLabel.textContent = `Mês ${month}`;
+                        savingsLabel.textContent = currencyFormat(cumulativeSavings[month]);
+                        
+                        cumulativeChart.data.labels = cumulativeLabels.slice(0, month + 1);
+                        cumulativeChart.data.datasets[0].data = cumulativeTotvs.slice(0, month + 1);
+                        cumulativeChart.data.datasets[1].data = cumulativeFactorial.slice(0, month + 1);
+                        cumulativeChart.update();
+                    });
+                }
+            }
+
+            // Gráfico de Rosca (composição de custos Factorial)
             const breakdownCtx = document.getElementById('priceBreakdownChart');
             if (breakdownCtx) {
                 new Chart(breakdownCtx.getContext('2d'), {

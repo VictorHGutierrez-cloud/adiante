@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)https://victorhgutierrez-cloud.github.io/grupoibero/#escopo -->
+<html lang="pt-BR" class="scroll-smooth"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Interativa | Factorial RH &amp; Grupo Ibero</title>
+    <script src="./Proposta Interativa _ Factorial RH &amp; Grupo Ibero_files/saved_resource"></script>
+    <script src="./Proposta Interativa _ Factorial RH &amp; Grupo Ibero_files/chart.js.download"></script>
+    <link href="./Proposta Interativa _ Factorial RH &amp; Grupo Ibero_files/css2" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A estrutura de SPA temática foi escolhida para transformar a proposta de um documento linear em um painel de decisão executiva. O fluxo guia o usuário da proposta de valor central (economia) para a análise de dados (comparativo interativo), depois para a transparência (detalhes de custos) e, finalmente, para a prova (escopo e cronograma). A navegação por abas e o controle deslizante interativo de custos aumentam o engajamento e a clareza, tornando a economia de 24 meses tangível. -->
+    <!-- Visualization & Content Choices: Resumo (Grandes Números) -> Informar -> Cartões de Estatística HTML/Tailwind -> Impacto imediato. Custo Total (Comparativo) -> Comparar -> Gráfico de Barras (Chart.js) -> Contraste visual claro. Custo Acumulado (Comparativo) -> Mostrar Mudança -> Gráfico de Linhas (Chart.js) + Slider JS -> Interação principal, mostra economia ao longo do tempo. Custo Factorial (Detalhes) -> Organizar -> Gráfico de Rosca (Chart.js) -> Transparência na composição do preço. Escopo/Cronograma -> Organizar -> Abas HTML/Tailwind/JS -> Consolida informações densas. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 45vh;
+            max-height: 450px;
+        }
+        .chart-container-sm {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 350px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 50vh;
+                max-height: 400px;
+            }
+        }
+        .nav-link {
+            @apply px-3 py-2 rounded-md text-sm font-medium text-stone-600 hover:bg-stone-200 hover:text-stone-900 transition-colors;
+        }
+        .nav-link.active {
+            @apply text-white hover:text-white;
+            background-color: #FF355E;
+        }
+        .nav-link.active:hover {
+            background-color: #e02e52;
+        }
+        .tab-link {
+            @apply px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200;
+        }
+        .tab-link.active {
+            @apply border-b-4 text-white;
+            border-color: #FF355E;
+            color: #FF355E;
+        }
+        .tab-link:not(.active) {
+            @apply text-stone-500 hover:text-stone-800;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-left-3{left:-0.75rem}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mb-px{margin-bottom:-1px}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-6{margin-left:1.5rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mr-4{margin-right:1rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-6{height:1.5rem}.w-6{width:1.5rem}.w-auto{width:auto}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-none{max-width:none}.max-w-xl{max-width:36rem}.flex-shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.scroll-smooth{scroll-behavior:smooth}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.bg-teal-200{--tw-bg-opacity:1;background-color:rgb(153 246 228 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:0.75rem}.pl-4{padding-left:1rem}.pt-2{padding-top:0.5rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-8{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(8px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255 / var(--tw-ring-opacity, 1))}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.hover\:bg-stone-200:hover{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-inset:focus{--tw-ring-inset:inset}.focus\:ring-teal-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(20 184 166 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:ml-6{margin-left:1.5rem}.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:items-center{align-items:center}.sm\:space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="bg-stone-50 text-stone-800">
+
+    <header class="bg-white backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <img src="./Proposta Interativa _ Factorial RH &amp; Grupo Ibero_files/logo-IBERO-GROUP-2021-Copy.jpg" alt="Ibero Group" class="h-10 w-auto mr-4">
+                    <h1 class="text-xl font-bold" style="color: #FF355E;">Factorial <span class="text-stone-600">&amp; Grupo Ibero</span></h1>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-4 sm:items-center">
+                    <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#resumo" class="nav-link" data-nav-link="">Resumo</a>
+                    <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#comparativo" class="nav-link active" data-nav-link="">Comparativo</a>
+                    <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#custos" class="nav-link" data-nav-link="">Custos</a>
+                    <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#escopo" class="nav-link" data-nav-link="">Escopo &amp; Cronograma</a>
+                    <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#proximos-passos" class="nav-link" data-nav-link="">Próximos Passos</a>
+                </div>
+                <div class="sm:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-500">
+                        <span class="sr-only">Abrir menu principal</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#resumo" class="block nav-link" data-nav-link="">Resumo</a>
+                <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#comparativo" class="block nav-link active" data-nav-link="">Comparativo</a>
+                <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#custos" class="block nav-link" data-nav-link="">Custos</a>
+                <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#escopo" class="block nav-link" data-nav-link="">Escopo &amp; Cronograma</a>
+                <a href="https://victorhgutierrez-cloud.github.io/grupoibero/#proximos-passos" class="block nav-link" data-nav-link="">Próximos Passos</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <section id="resumo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Resumo Executivo e Impacto Financeiro</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta é uma proposta para a migração estratégica do sistema de RH da Ibero Equipamentos para a Factorial. A análise abaixo demonstra o impacto financeiro imediato e de longo prazo, resultando em modernização tecnológica e economia substancial.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Economia Total em 24 Meses</h3>
+                    <p class="text-5xl font-bold" style="color: #FF355E;">R$ 672.920,00</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Redução de Custo Total</h3>
+                    <p class="text-5xl font-bold" style="color: #07A2AD;">74,95%</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Redução na Implementação</h3>
+                    <p class="text-5xl font-bold" style="color: #FFB940;">74%</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparativo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Análise Comparativa de Investimento</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                A diferença de investimento é clara. A Factorial oferece um modelo escalável que se ajusta ao crescimento da Ibero (de 550 para 750 colaboradores), enquanto a solução atual mantém um custo fixo elevado e independente do número de usuários.
+            </p>
+
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 mb-12">
+                <h3 class="text-2xl font-bold text-center mb-6">Custo Total Projetado (24 Meses)</h3>
+                <div class="chart-container" style="max-height: 350px;">
+                    <canvas id="totalCostChart" width="648" height="350" style="display: block; box-sizing: border-box; height: 350px; width: 648px;"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                <h3 class="text-2xl font-bold text-center mb-2">Economia Acumulada</h3>
+                <p class="text-center text-stone-600 mb-4">Arraste o controle deslizante para ver a economia crescer mês a mês.</p>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-6">
+                    <input id="monthSlider" type="range" min="1" max="24" value="24" class="w-full max-w-lg cursor-pointer">
+                    <div class="flex-shrink-0 rounded-lg p-4 text-center" style="background-color: #f0f9ff; border: 1px solid #07A2AD;">
+                        <span class="text-lg font-medium" style="color: #07A2AD;">Economia no <strong id="monthLabel">Mês 24</strong></span>
+                        <p class="text-3xl font-bold" style="color: #FF355E;" id="savingsLabel">R$ 672.920,00</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="cumulativeCostChart" width="648" height="400" style="display: block; box-sizing: border-box; height: 400px; width: 648px;"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="custos" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Estrutura de Custos da Factorial</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Nossa precificação é transparente. Ela se divide em módulos flexíveis (cobrados por vida) e módulos fixos, garantindo que você pague apenas pelo que precisa. O desconto de 35% é aplicado a todos os módulos, e congelado por 24 meses seguindo apenas o reajuste pelo Índice IPCA.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <h3 class="text-2xl font-bold text-center mb-6">Composição do Custo Flexível (Pré-Desconto)</h3>
+                    <div class="chart-container-sm">
+                        <canvas id="priceBreakdownChart" width="400" height="350" style="display: block; box-sizing: border-box; height: 350px; width: 400px;"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Custo Fixo Mensal</h3>
+                        <p class="text-3xl font-bold text-stone-800">R$ 650,00</p>
+                        <p class="text-sm text-stone-600">(Módulo de Recrutamento e Seleção)</p>
+                    </div>
+                    <div class="text-white p-6 rounded-2xl shadow-lg" style="background-color: #FF355E;">
+                        <h3 class="text-lg font-medium mb-2" style="color: #f0f9ff;">Custo Final (pós-Desconto 35%)</h3>
+                        <p class="text-4xl font-bold">R$ 11,83</p>
+                        <p class="text-lg font-medium" style="color: #f0f9ff;">/ por vida / mês</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Proteção de Preço</h3>
+                        <p class="text-xl font-bold text-stone-800">Valor congelado por 24 meses</p>
+                        <p class="text-sm text-stone-600">(Proteção contra inflação e reajustes)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="escopo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Escopo &amp; Cronograma de Implementação</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta proposta inclui um conjunto completo de módulos para modernizar sua gestão de RH, com um cronograma claro para a migração e o go-live.
+            </p>
+            
+            <div class="border-b border-stone-300 mb-6">
+                <nav class="-mb-px flex space-x-4" aria-label="Tabs">
+                    <button class="tab-link active" data-tab-target="#tab-modulos">Módulos Incluídos</button>
+                    <button class="tab-link" data-tab-target="#tab-detalhado">Descritivo Detalhado dos Módulos</button>
+                    <button class="tab-link" data-tab-target="#tab-pagamentos">Fluxos de Pagamento</button>
+                    <button class="tab-link" data-tab-target="#tab-cronograma">Cronograma Executivo</button>
+                </nav>
+            </div>
+
+            <div id="tab-modulos" class="tab-panel">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: #FF355E;">Core HR Management</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: #FF355E;">✓</span>Gestão de Colaboradores</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #FF355E;">✓</span>Cargos e Salários</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #FF355E;">✓</span>Gestão de Documentos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #FF355E;">✓</span>Segurança e Privacidade (LGPD)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: #07A2AD;">Performance &amp; Dev</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: #07A2AD;">✓</span>Avaliação de Desempenho (360º)</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #07A2AD;">✓</span>Gestão de Competências</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #07A2AD;">✓</span>OKRs (Objetivos e Resultados)</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #07A2AD;">✓</span>Treinamentos e Feedback</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: #FFB940;">Recruitment &amp; Analytics</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: #FFB940;">✓</span>Triagem de currículos por (IA)</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #FFB940;">✓</span>Fluxos de Aprovação</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #FFB940;">✓</span>Analytics Avançados (SQL)</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: #FFB940;">✓</span>Integração com 25+ portais</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-detalhado" class="tab-panel hidden">
+                <div class="space-y-8">
+                    <!-- Core HR Management -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #FF355E;">Core HR Management</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Tudo o que é preciso para otimizar a sua gestão administrativa de RH/DP:</strong> funcionalidades essenciais ou avançadas, para agilizar processos, automatizar fluxos, aproveitar dados e ir além. Escolha a Base Factorial e combine soluções para DP e/ou RH!
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Entidade legal múltipla</h4>
+                                        <p class="text-stone-600 text-sm">Diferencie as pessoas jurídicas, que compõem sua empresa e adicione características específicas, se necessário</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Contratos</h4>
+                                        <p class="text-stone-600 text-sm">Centralize e organize as informações legais de cada um dos seus colaboradores.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Automação de fluxos de trabalho</h4>
+                                        <p class="text-stone-600 text-sm">Crie um sistema de automatização para RH, com todos os dados que já estão armazenados na Factorial. Fluxos personalizados e automáticos, com apenas um clique.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Catálogo de cargos e funções</h4>
+                                        <p class="text-stone-600 text-sm">Centralize todas as informações relacionadas com os tipos de cargos e a faixas salariais dentro da sua empresa.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Gestão de tarefas</h4>
+                                        <p class="text-stone-600 text-sm">Crie e atribua tarefas aos seus colaboradores e/ou equipes.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Notificações personalizadas</h4>
+                                        <p class="text-stone-600 text-sm">Crie notificações automatizadas para as suas equipes e outros departamentos, com base em critérios pré-definidos.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Permissões personalizadas</h4>
+                                        <p class="text-stone-600 text-sm">Defina as atribuições e ações que cada funcionário pode realizar dentro da Factorial.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Gestão de documentos e contratos</h4>
+                                        <p class="text-stone-600 text-sm">Organize e centralize todos os documentos e contratos de seus colaboradores na nuvem, de forma inteligente.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Preenchimento automático de documentos</h4>
+                                        <p class="text-stone-600 text-sm">Obtenha o preenchimento automático com base nos dados do colaborador armazenados na Factorial.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Assinatura eletrônica legal</h4>
+                                        <p class="text-stone-600 text-sm">Assine e acompanhe online os documentos, via app ou web, com validade jurídica.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Organograma atualizado em tempo real</h4>
+                                        <p class="text-stone-600 text-sm">Visualize de forma clara a estrutura, hierarquia e organização da sua empresa.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Admissão e demissão de colaboradores</h4>
+                                        <p class="text-stone-600 text-sm">Defina e atribua tarefas para cada etapa, garantindo todos os documentos, assinaturas e informações necessárias.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Insights financeiros</h4>
+                                        <p class="text-stone-600 text-sm">Controle e compreenda os custos e a evolução da sua empresa.</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FF355E;">
+                                        <h4 class="font-semibold text-stone-800">Relatórios e indicadores de RH personalizáveis</h4>
+                                        <p class="text-stone-600 text-sm">Crie e baixe relatórios, para compilar indicadores que te auxiliem no dia a dia.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance & Dev -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #07A2AD;">Performance &amp; Development</h3>
+                        <div class="prose max-w-none">
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <h4 class="text-xl font-semibold mb-4" style="color: #07A2AD;">Avaliação de Desempenho</h4>
+                                    <p class="text-stone-700 mb-4">Administre diferentes tipos de avaliações e tenha informações centralizadas para tomar as melhores decisões.</p>
+                                    
+                                    <div class="space-y-3">
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Avaliações de desempenho 90º, 180º, 360º e autoavaliações</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Análise de avaliações de desempenho com IA</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Monitoramento de competência</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Matriz 9 box</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Registros de 1:1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xl font-semibold mb-4" style="color: #07A2AD;">Pesquisas e Feedback</h4>
+                                    <p class="text-stone-700 mb-4">Crie e personalize pesquisas para colher feedback dos seus colaboradores.</p>
+                                    
+                                    <div class="space-y-3">
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Pesquisas ilimitadas</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Modelo de perguntas para pesquisas</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Escalas de respostas personalizadas</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">eNPS (Net Promoter Score)</span>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <span class="mr-2 mt-1" style="color: #07A2AD;">✓</span>
+                                            <span class="text-stone-600">Análise do eNPS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recruitment & Analytics -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #FFB940;">Recruitment &amp; Analytics</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Encontre os candidatos mais qualificados e contrate os melhores talentos sem perder tempo.</strong> Sistema completo de recrutamento com IA e integrações avançadas.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Formulários de candidatura personalizados</h4>
+                                        <p class="text-stone-600 text-sm">Escolha as perguntas e informações que devem constar na vaga de emprego</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Personalização das fases de contratação</h4>
+                                        <p class="text-stone-600 text-sm">Adapte o processos de contratação conforme a cultura da sua empresa</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Publicação de vagas em portais</h4>
+                                        <p class="text-stone-600 text-sm">Utilize as integrações com a JOIN e compartilhe as vagas de emprego em diversas plataformas</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Integração com LinkedIn</h4>
+                                        <p class="text-stone-600 text-sm">Publique vagas no LinkedIn diretamente da Factorial e importe perfis existentes</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Conversa por WhatsApp</h4>
+                                        <p class="text-stone-600 text-sm">Abra uma conversa com candidatos através de um link rápido para o WhatsApp</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Etiquetas em candidatos</h4>
+                                        <p class="text-stone-600 text-sm">Marque seus candidatos de acordo com os critérios que você deseja para facilitar a gestão</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Destaque de candidatos com IA</h4>
+                                        <p class="text-stone-600 text-sm">Tenha a ajudinha da nossa IA para agilizar as fases de triagem e destacar os melhores candidatos</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Carta de oferta com assinatura eletrônica</h4>
+                                        <p class="text-stone-600 text-sm">Permita que candidatos assinem a carta oferta utilizando um sistema de assinatura eletrônica</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Agendamento de entrevistas</h4>
+                                        <p class="text-stone-600 text-sm">Conecte os calendários internos para enviar convites de entrevista aos seus candidatos</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Programe mensagens e e-mails</h4>
+                                        <p class="text-stone-600 text-sm">Facilite a resposta aos candidatos de forma massiva ou individual, usando modelos programados</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Requisição de vagas</h4>
+                                        <p class="text-stone-600 text-sm">Crie um fluxo de aprovação para solicitações de novas vagas na empresa</p>
+                                    </div>
+                                    
+                                    <div class="border-l-4 pl-4" style="border-color: #FFB940;">
+                                        <h4 class="font-semibold text-stone-800">Analytics Avançados (SQL)</h4>
+                                        <p class="text-stone-600 text-sm">Crie relatórios mais complexos utilizando linguagem de programação mais avançada</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-pagamentos" class="tab-panel hidden">
+                <div class="space-y-8">
+                    <!-- Estrutura de Cobrança -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #FF355E;">Estrutura de Cobrança Factorial</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center p-6 rounded-xl" style="background-color: #f0f9ff; border: 2px solid #FF355E;">
+                                <div class="text-4xl mb-4">💳</div>
+                                <h4 class="text-xl font-bold mb-2" style="color: #FF355E;">Implementação</h4>
+                                <p class="text-3xl font-bold mb-2" style="color: #FF355E;">R$ 12.000</p>
+                                <p class="text-stone-600">Pagamento único no fechamento do contrato</p>
+                            </div>
+                            <div class="text-center p-6 rounded-xl" style="background-color: #f0f9ff; border: 2px solid #07A2AD;">
+                                <div class="text-4xl mb-4">📅</div>
+                                <h4 class="text-xl font-bold mb-2" style="color: #07A2AD;">Primeira Mensalidade</h4>
+                                <p class="text-3xl font-bold mb-2" style="color: #07A2AD;">Mês 2</p>
+                                <p class="text-stone-600">Início da cobrança mensal em novembro</p>
+                            </div>
+                            <div class="text-center p-6 rounded-xl" style="background-color: #f0f9ff; border: 2px solid #FFB940;">
+                                <div class="text-4xl mb-4">🔄</div>
+                                <h4 class="text-xl font-bold mb-2" style="color: #FFB940;">Modelo Escalável</h4>
+                                <p class="text-3xl font-bold mb-2" style="color: #FFB940;">Por Vida</p>
+                                <p class="text-stone-600">Custo ajustado conforme crescimento</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cronograma de Pagamentos -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #07A2AD;">Cronograma de Pagamentos</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg" style="background-color: #f0f9ff; border-left: 4px solid #07A2AD;">
+                                <div>
+                                    <h4 class="font-semibold text-stone-800">07 Novembro 2025</h4>
+                                    <p class="text-sm text-stone-600">Fechamento do contrato</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xl font-bold" style="color: #07A2AD;">R$ 12.000</p>
+                                    <p class="text-sm text-stone-600">Implementação única</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 rounded-lg" style="background-color: #f0f9ff; border-left: 4px solid #FFB940;">
+                                <div>
+                                    <h4 class="font-semibold text-stone-800">Dezembro 2025</h4>
+                                    <p class="text-sm text-stone-600">Primeira mensalidade</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xl font-bold" style="color: #FFB940;">R$ 8.872,50</p>
+                                    <p class="text-sm text-stone-600">750 vidas × R$ 11,83</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 rounded-lg" style="background-color: #f0f9ff; border-left: 4px solid #25253D;">
+                                <div>
+                                    <h4 class="font-semibold text-stone-800">Janeiro 2026 em diante</h4>
+                                    <p class="text-sm text-stone-600">Mensalidade regular (750 vidas)</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xl font-bold" style="color: #25253D;">R$ 8.872,50</p>
+                                    <p class="text-sm text-stone-600">750 vidas × R$ 11,83</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparativo Visual -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #FFB940;">Comparativo de Pagamentos - Primeiros 6 Meses</h3>
+                        <div class="chart-container" style="max-height: 400px;">
+                            <canvas id="paymentFlowChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Vantagens do Modelo -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #25253D;">Vantagens do Modelo Factorial</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <span class="mr-3 mt-1" style="color: #FF355E;">✓</span>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-800">Sem Taxa de Setup</h4>
+                                        <p class="text-stone-600 text-sm">Implementação inclusa no valor mensal</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="mr-3 mt-1" style="color: #07A2AD;">✓</span>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-800">Escalabilidade Automática</h4>
+                                        <p class="text-stone-600 text-sm">Custo ajustado conforme crescimento da empresa</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="mr-3 mt-1" style="color: #FFB940;">✓</span>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-800">Proteção de Preço</h4>
+                                        <p class="text-stone-600 text-sm">Valor congelado por 24 meses (apenas IPCA)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <span class="mr-3 mt-1" style="color: #25253D;">✓</span>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-800">Flexibilidade de Pagamento</h4>
+                                        <p class="text-stone-600 text-sm">Boleto, cartão, PIX e transferência</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="mr-3 mt-1" style="color: #FF355E;">✓</span>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-800">Suporte Multi-Entidade</h4>
+                                        <p class="text-stone-600 text-sm">Faturamento consolidado para múltiplas empresas</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="mr-3 mt-1" style="color: #07A2AD;">✓</span>
+                                    <div>
+                                        <h4 class="font-semibold text-stone-800">Transparência Total</h4>
+                                        <p class="text-stone-600 text-sm">Sem custos ocultos ou surpresas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes Técnicos -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: #FF355E;">Detalhes Técnicos de Cobrança</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center p-6 rounded-xl bg-stone-50">
+                                <h4 class="text-lg font-semibold mb-3 text-stone-800">Formas de Pagamento</h4>
+                                <ul class="space-y-2 text-stone-600">
+                                    <li>• Boleto bancário</li>
+                                    <li>• Cartão de crédito</li>
+                                    <li>• PIX</li>
+                                    <li>• Transferência bancária</li>
+                                </ul>
+                            </div>
+                            <div class="text-center p-6 rounded-xl bg-stone-50">
+                                <h4 class="text-lg font-semibold mb-3 text-stone-800">Processo de Faturamento</h4>
+                                <ul class="space-y-2 text-stone-600">
+                                    <li>• Faturamento mensal</li>
+                                    <li>• Vencimento: 10 dias</li>
+                                    <li>• Notificação por email</li>
+                                    <li>• Portal de cobrança</li>
+                                </ul>
+                            </div>
+                            <div class="text-center p-6 rounded-xl bg-stone-50">
+                                <h4 class="text-lg font-semibold mb-3 text-stone-800">Suporte Multi-Entidade</h4>
+                                <ul class="space-y-2 text-stone-600">
+                                    <li>• Faturamento consolidado</li>
+                                    <li>• Relatórios por empresa</li>
+                                    <li>• Gestão centralizada</li>
+                                    <li>• Contratos separados</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-cronograma" class="tab-panel hidden">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                    <ol class="relative border-l border-stone-300">
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">1</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Fechamento do Contrato</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">07 de Novembro de 2025</time>
+                            <p class="text-base font-normal text-stone-600">Assinatura e pagamento da implementação.</p>
+                        </li>
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">2</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-stone-900">Migração Inicial (550 Vidas)</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">30 de Novembro de 2025</time>
+                            <p class="text-base font-normal text-stone-600">Migração completa dos 550 colaboradores e go-live parcial.</p>
+                        </li>
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">3</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-stone-900">Go-live Completo do Sistema</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">28 de Fevereiro de 2026</time>
+                            <p class="text-base font-normal text-stone-600">Configuração de OKRs e competências finalizada. Sistema 100% operacional.</p>
+                        </li>
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">4</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-stone-900">Integração da Zurlo (+200 Vidas)</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">31 de Março de 2026</time>
+                            <p class="text-base font-normal text-stone-600">Expansão do sistema para 750 colaboradores totais.</p>
+                        </li>
+                        <li class="ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">5</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-stone-900">Primeiro Ciclo de Avaliação</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">30 de Junho de 2026</time>
+                            <p class="text-base font-normal text-stone-600">Conclusão do primeiro ciclo de avaliação de desempenho na nova plataforma.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="proximos-passos" class="scroll-mt-20">
+            <div class="p-8 rounded-2xl shadow-2xl text-center" style="background-color: #FF355E;">
+                <h2 class="text-3xl font-bold text-white mb-4">Próximos Passos</h2>
+                <p class="text-lg mb-6 max-w-3xl mx-auto" style="color: #f0f9ff;">
+                    Para garantir o cronograma de implementação e o desconto especial de 35% com preços congelados, a aprovação é necessária até <strong></strong>07 de Novembro de 2025.
+                </p>
+                <div class="bg-white p-6 rounded-xl max-w-xl mx-auto">
+                    <h3 class="text-base font-medium text-stone-500 mb-1">Impacto em 24 meses</h3>
+                    <p class="text-3xl font-bold" style="color: #FF355E;">Economia de R$ 439.924</p>
+                    <p class="text-lg text-stone-700">e modernização completa do RH.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 mt-12 border-t border-stone-200">
+        <p class="text-sm text-stone-500">Proposta Confidencial | Válida por 30 dias</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currencyFormat = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            
+            const data = {
+                totvs: { impl: 40000, mensal: 33750 },
+                factorial: { impl: 12000, fixo: 0, porVida: 11.83 },
+                vidas: { inicial: 750, final: 750, mesCrescimento: 1 },
+            };
+            
+            const cumulativeLabels = ['Mês 0'];
+            const cumulativeTotvs = [data.totvs.impl];
+            const cumulativeFactorial = [data.factorial.impl];
+            const cumulativeSavings = [data.totvs.impl - data.factorial.impl];
+            
+            let factCustoMensal = data.factorial.porVida * data.vidas.inicial + data.factorial.fixo;
+            
+            for (let i = 1; i <= 24; i++) {
+                cumulativeLabels.push(`Mês ${i}`);
+                
+                if (i === data.vidas.mesCrescimento) {
+                    factCustoMensal = data.factorial.porVida * data.vidas.final + data.factorial.fixo;
+                }
+                
+                // Totvs sempre cobra mensalidade
+                cumulativeTotvs.push(cumulativeTotvs[i-1] + data.totvs.mensal);
+                
+                // Factorial só cobra mensalidade a partir do Mês 2
+                if (i === 1) {
+                    // Mês 1: só implementação (sem mensalidade)
+                    cumulativeFactorial.push(cumulativeFactorial[i-1]);
+                } else {
+                    // Mês 2 em diante: implementação + mensalidade
+                cumulativeFactorial.push(cumulativeFactorial[i-1] + factCustoMensal);
+                }
+                
+                cumulativeSavings.push(cumulativeTotvs[i] - cumulativeFactorial[i]);
+            }
+            
+            const totalCostData = {
+                labels: ['Totvs', 'Factorial RH'],
+                datasets: [{
+                    label: 'Custo Total em 24 Meses',
+                    data: [cumulativeTotvs[24], cumulativeFactorial[24]],
+                    backgroundColor: ['#25253D', '#FF355E'],
+                    borderColor: ['#25253D', '#FF355E'],
+                    borderWidth: 1
+                }]
+            };
+
+            const totalCostCtx = document.getElementById('totalCostChart').getContext('2d');
+            new Chart(totalCostCtx, {
+                type: 'bar',
+                data: totalCostData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => currencyFormat(context.parsed.x)
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                callback: (value) => currencyFormat(value)
+                            }
+                        }
+                    }
+                }
+            });
+
+            const cumulativeCtx = document.getElementById('cumulativeCostChart').getContext('2d');
+            const cumulativeChart = new Chart(cumulativeCtx, {
+                type: 'line',
+                data: {
+                    labels: cumulativeLabels,
+                    datasets: [
+                        {
+                            label: 'Custo Acumulado Totvs',
+                            data: cumulativeTotvs,
+                            borderColor: '#25253D',
+                            backgroundColor: '#25253D33',
+                            fill: true,
+                            tension: 0.1
+                        },
+                        {
+                            label: 'Custo Acumulado Factorial RH',
+                            data: cumulativeFactorial,
+                            borderColor: '#FF355E',
+                            backgroundColor: '#FF355E33',
+                            fill: true,
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${context.dataset.label}: ${currencyFormat(context.parsed.y)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: (value) => currencyFormat(value)
+                            }
+                        }
+                    }
+                }
+            });
+
+            const slider = document.getElementById('monthSlider');
+            const monthLabel = document.getElementById('monthLabel');
+            const savingsLabel = document.getElementById('savingsLabel');
+            
+            slider.addEventListener('input', (e) => {
+                const month = parseInt(e.target.value);
+                monthLabel.textContent = `Mês ${month}`;
+                savingsLabel.textContent = currencyFormat(cumulativeSavings[month]);
+                
+                cumulativeChart.data.labels = cumulativeLabels.slice(0, month + 1);
+                cumulativeChart.data.datasets[0].data = cumulativeTotvs.slice(0, month + 1);
+                cumulativeChart.data.datasets[1].data = cumulativeFactorial.slice(0, month + 1);
+                cumulativeChart.update();
+            });
+
+            const breakdownCtx = document.getElementById('priceBreakdownChart').getContext('2d');
+            new Chart(breakdownCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Base Factorial (R$ 9,00)', 'Pesquisas (R$ 5,00)', 'Desempenho (R$ 4,20)'],
+                    datasets: [{
+                        label: 'Custo por Vida (Pré-Desconto)',
+                        data: [9.00, 5.00, 4.20],
+                        backgroundColor: ['#FF355E', '#07A2AD', '#FFB940'],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${context.label}: ${currencyFormat(context.parsed)}`
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            const tabLinks = document.querySelectorAll('[data-tab-target]');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            
+            tabLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const target = document.querySelector(link.dataset.tabTarget);
+                    
+                    tabPanels.forEach(panel => panel.classList.add('hidden'));
+                    target.classList.remove('hidden');
+                    
+                    tabLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            const navLinks = document.querySelectorAll('[data-nav-link]');
+            const sections = document.querySelectorAll('section');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+                    }
+                });
+            });
+
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.4 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+
+            // Payment Flow Chart
+            const paymentFlowCtx = document.getElementById('paymentFlowChart');
+            if (paymentFlowCtx) {
+                new Chart(paymentFlowCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Outubro', 'Novembro', 'Dezembro', 'Janeiro', 'Fevereiro', 'Março'],
+                        datasets: [
+                            {
+                                label: 'Totvs',
+                                data: [40000, 73750, 107500, 141250, 175000, 208750],
+                                backgroundColor: '#25253D',
+                                borderColor: '#25253D',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Factorial RH',
+                                data: [12000, 20872.5, 29745, 38617.5, 47490, 56362.5],
+                                backgroundColor: '#FF355E',
+                                borderColor: '#FF355E',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.dataset.label}: ${currencyFormat(context.parsed.y)}`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: (value) => currencyFormat(value)
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+
+</body></html>
